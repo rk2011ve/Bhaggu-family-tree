@@ -1,4 +1,4 @@
-const blank = { birthDate: '', phone: '', location: '', photoUrl: '', spouseId: null }
+const blank = { birthDate: '', phone: '', location: '', photoUrl: '', spouseId: null, alternateName: '' }
 
 function chartId(code) {
   return `00000000-0000-4000-8000-${code.slice(1).padStart(12, '0')}`
@@ -9,6 +9,7 @@ function member(id, name, branch, parentId = null, options = {}) {
     ...blank,
     id: chartId(id),
     name,
+    alternateName: options.alternateName || '',
     branch,
     fatherId: options.motherId ? null : (parentId ? chartId(parentId) : null),
     motherId: options.motherId ? chartId(options.motherId) : null,
@@ -98,7 +99,7 @@ export const SAMPLE_FAMILY = [
   member('b071', 'Mahendra', 'RamDeen', 'b067'),
   member('b072', 'Surendra', 'RamDeen', 'b067'),
   member('b073', 'Arvind', 'RamDeen', 'b068'),
-  member('b074', 'Rajesh', 'RamDeen', 'b068', { notes: 'Also known as Guddu.' }),
+  member('b074', 'Rajesh', 'RamDeen', 'b068', { alternateName: 'Guddu' }),
   member('b075', 'Raj Kumar', 'RamDeen', 'b069'),
   member('b076', 'Rajeev', 'RamDeen', 'b069'),
   member('b077', 'Ram Singh', 'RamDeen', 'b070'),
@@ -106,8 +107,8 @@ export const SAMPLE_FAMILY = [
 
   member('b079', 'Ramshankar', 'RamDeen', 'b053', { notes: noFurtherFamily }),
   member('b080', 'Devshankar', 'RamDeen', 'b053'),
-  member('b081', 'Ramnarayan', 'RamDeen', 'b053', { notes: 'Also known as Shyamnarayan.' }),
-  member('b082', 'Lallar', 'RamDeen', 'b080', { notes: 'Also known as Gareeb.' }),
+  member('b081', 'Ramnarayan', 'RamDeen', 'b053', { alternateName: 'Shyamnarayan' }),
+  member('b082', 'Lallar', 'RamDeen', 'b080', { alternateName: 'Gareeb' }),
   member('b083', 'Ramashray', 'RamDeen', 'b082'),
   member('b084', 'Shya Aasarr', 'RamDeen', 'b082'),
   member('b085', 'Swaminath', 'RamDeen', 'b082'),

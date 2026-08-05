@@ -26,10 +26,10 @@ describe('main journeys', () => {
     render(<App />)
     await login()
     await userEvent.click(screen.getAllByRole('button', { name: /search/i })[0])
-    await userEvent.type(screen.getByLabelText('Search family'), 'Rajesh')
+    await userEvent.type(screen.getByLabelText('Search family'), 'Guddu')
     await userEvent.click(screen.getByRole('button', { name: /Rajesh/i }))
     expect(screen.getByRole('dialog', { name: /Rajesh profile/i })).toBeInTheDocument()
-    expect(screen.getByText('Also known as Guddu.')).toBeInTheDocument()
+    expect(screen.getByText('Also known as Guddu')).toBeInTheDocument()
   })
 
   it('submits a change and lets an admin approve it', async () => {

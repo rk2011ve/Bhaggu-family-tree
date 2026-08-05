@@ -24,7 +24,7 @@ export default function PersonSheet({ person, members, onClose, onEdit, onSelect
         <button className="sheet-close" onClick={onClose} aria-label="Close"><X size={20} /></button>
         <div className="profile-header">
           <Avatar person={person} large />
-          <div><span className="branch-pill">{person.branch} branch</span><h2>{person.name}</h2><p>{person.location}</p></div>
+          <div><span className="branch-pill">{person.branch} branch</span><h2>{person.name}</h2>{person.alternateName && <p className="alternate-name">Also known as {person.alternateName}</p>}<p>{person.location}</p></div>
         </div>
         <div className="detail-grid">
           <div><CalendarDays size={18} /><span><small>Date of birth</small>{birthday}</span></div>

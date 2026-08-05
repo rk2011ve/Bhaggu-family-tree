@@ -19,7 +19,7 @@ export function buildTree(members) {
       .filter((child) => child.fatherId === person.id || child.motherId === person.id)
       .filter((child) => !child.spouseId || child.id < child.spouseId || !members.some((candidate) => candidate.id === child.spouseId && (candidate.fatherId === person.id || candidate.motherId === person.id)))
       .map((child) => makeNode(child, nextVisited)).filter(Boolean)
-    return { name: person.name, memberId: person.id, branch: person.branch, spouse: members.find((item) => item.id === person.spouseId)?.name || '', children }
+    return { name: person.name, alternateName: person.alternateName || '', memberId: person.id, branch: person.branch, spouse: members.find((item) => item.id === person.spouseId)?.name || '', children }
   }
   const nodes = primaryRoots.map((person) => makeNode(person)).filter(Boolean)
   return nodes.length === 1 ? nodes[0] : { name: 'Bhaggu Family', memberId: null, branch: '', spouse: '', children: nodes }
@@ -41,14 +41,14 @@ export function getGenerationCount(members) {
 export function mapDbMember(row) {
   return {
     id: row.id, name: row.name, birthDate: row.birth_date || '', branch: row.branch || '', phone: row.phone || '',
-    location: row.location || '', notes: row.notes || '', photoUrl: row.photo_url || '', photoPath: row.photo_url || '', spouseId: row.spouse_id,
+    location: row.location || '', notes: row.notes || '', alternateName: row.alternate_name || '', photoUrl: row.photo_url || '', photoPath: row.photo_url || '', spouseId: row.spouse_id,
     fatherId: row.father_id, motherId: row.mother_id
   }
 }
 
 export function toDbPayload(member) {
   return {
-    id: member.id, name: member.name, birth_date: member.birthDate || null, branch: member.branch || null,
+    id: member.id, name: member.name, alternate_name: member.alternateName || null, birth_date: member.birthDate || null, branch: member.branch || null,
     phone: member.phone || null, location: member.location || null, notes: member.notes || null,
     photo_url: member.photoPath || (member.photoUrl?.startsWith('blob:') ? null : member.photoUrl) || null, spouse_id: member.spouseId || null, father_id: member.fatherId || null,
     mother_id: member.motherId || null

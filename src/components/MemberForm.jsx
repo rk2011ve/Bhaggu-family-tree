@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Camera, Check, X } from 'lucide-react'
 
-const emptyMember = { name: '', birthDate: '', branch: '', phone: '', location: '', notes: '', photoUrl: '', spouseId: '', fatherId: '', motherId: '' }
+const emptyMember = { name: '', alternateName: '', birthDate: '', branch: '', phone: '', location: '', notes: '', photoUrl: '', spouseId: '', fatherId: '', motherId: '' }
 
 export default function MemberForm({ member, members, onCancel, onSubmit }) {
   const [form, setForm] = useState(emptyMember)
@@ -27,8 +27,9 @@ export default function MemberForm({ member, members, onCancel, onSubmit }) {
           {form.photoUrl ? <img src={form.photoUrl} alt="Preview" /> : <span><Camera size={24} /> Add photo</span>}
           <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => { const file = event.target.files?.[0]; if (file) { setPhotoFile(file); setForm((current) => ({ ...current, photoUrl: URL.createObjectURL(file) })) } }} />
         </label>
-        <div className="field-row"><label>Full name *<input required value={form.name} onChange={set('name')} placeholder="e.g. Hana Rahman" /></label><label>Date of birth<input type="date" value={form.birthDate} onChange={set('birthDate')} /></label></div>
-        <div className="field-row"><label>Family branch *<input required value={form.branch} onChange={set('branch')} placeholder="e.g. Karim" /></label><label>Location<input value={form.location} onChange={set('location')} placeholder="City, country" /></label></div>
+        <div className="field-row"><label>Full name *<input required value={form.name} onChange={set('name')} placeholder="e.g. Rajesh" /></label><label>Optional / familiar name<input value={form.alternateName} onChange={set('alternateName')} placeholder="e.g. Guddu" /></label></div>
+        <div className="field-row"><label>Date of birth<input type="date" value={form.birthDate} onChange={set('birthDate')} /></label><label>Family branch *<input required value={form.branch} onChange={set('branch')} placeholder="e.g. RamDeen" /></label></div>
+        <label>Location<input value={form.location} onChange={set('location')} placeholder="City, country" /></label>
         <label>Phone<input type="tel" value={form.phone} onChange={set('phone')} placeholder="+974 5550 0000" /></label>
         <div className="field-row">
           <label>Spouse<select value={form.spouseId || ''} onChange={set('spouseId')}><option value="">Not selected</option>{choices.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>

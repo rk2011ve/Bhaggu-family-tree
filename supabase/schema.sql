@@ -9,6 +9,7 @@ create type public.review_status as enum ('pending', 'approved', 'rejected');
 create table public.families (
   id uuid primary key default gen_random_uuid(),
   name text not null,
+  alternate_name text,
   created_at timestamptz not null default now()
 );
 
@@ -104,15 +105,15 @@ begin
   select * into req from public.change_requests where id = request_id and family_id = public.current_family_id() and status = 'pending' for update;
   if req.id is null then raise exception 'Pending request not found'; end if;
   if req.change_type = 'add' then
-    insert into public.family_members (id, family_id, name, birth_date, branch, phone, location, notes, photo_url, spouse_id, father_id, mother_id, created_by)
-    values (coalesce((req.payload->>'id')::uuid, gen_random_uuid()), req.family_id, req.payload->>'name', nullif(req.payload->>'birth_date','')::date, req.payload->>'branch', req.payload->>'phone', req.payload->>'location', req.payload->>'notes', req.payload->>'photo_url', nullif(req.payload->>'spouse_id','')::uuid, nullif(req.payload->>'father_id','')::uuid, nullif(req.payload->>'mother_id','')::uuid, req.submitted_by);
+    insert into public.family_members (id, family_id, name, alternate_name, birth_date, branch, phone, location, notes, photo_url, spouse_id, father_id, mother_id, created_by)
+    values (coalesce((req.payload->>'id')::uuid, gen_random_uuid()), req.family_id, req.payload->>'name', req.payload->>'alternate_name', nullif(req.payload->>'birth_date','')::date, req.payload->>'branch', req.payload->>'phone', req.payload->>'location', req.payload->>'notes', req.payload->>'photo_url', nullif(req.payload->>'spouse_id','')::uuid, nullif(req.payload->>'father_id','')::uuid, nullif(req.payload->>'mother_id','')::uuid, req.submitted_by);
   elsif req.change_type = 'edit' then
-    update public.family_members set name = req.payload->>'name', birth_date = nullif(req.payload->>'birth_date','')::date, branch = req.payload->>'branch', phone = req.payload->>'phone', location = req.payload->>'location', notes = req.payload->>'notes', photo_url = req.payload->>'photo_url', spouse_id = nullif(req.payload->>'spouse_id','')::uuid, father_id = nullif(req.payload->>'father_id','')::uuid, mother_id = nullif(req.payload->>'mother_id','')::uuid, updated_at = now() where id = req.member_id and family_id = req.family_id;
+    update public.family_members set name = req.payload->>'name', alternate_name = req.payload->>'alternate_name', birth_date = nullif(req.payload->>'birth_date','')::date, branch = req.payload->>'branch', phone = req.payload->>'phone', location = req.payload->>'location', notes = req.payload->>'notes', photo_url = req.payload->>'photo_url', spouse_id = nullif(req.payload->>'spouse_id','')::uuid, father_id = nullif(req.payload->>'father_id','')::uuid, mother_id = nullif(req.payload->>'mother_id','')::uuid, updated_at = now() where id = req.member_id and family_id = req.family_id;
   else
     delete from public.family_members where family_id = req.family_id;
     for item in select * from jsonb_array_elements(req.payload->'members') loop
-      insert into public.family_members (id, family_id, name, birth_date, branch, phone, location, notes, photo_url, created_by)
-      values ((item->>'id')::uuid, req.family_id, item->>'name', nullif(item->>'birth_date','')::date, item->>'branch', item->>'phone', item->>'location', item->>'notes', item->>'photo_url', req.submitted_by);
+      insert into public.family_members (id, family_id, name, alternate_name, birth_date, branch, phone, location, notes, photo_url, created_by)
+      values ((item->>'id')::uuid, req.family_id, item->>'name', item->>'alternate_name', nullif(item->>'birth_date','')::date, item->>'branch', item->>'phone', item->>'location', item->>'notes', item->>'photo_url', req.submitted_by);
     end loop;
     for item in select * from jsonb_array_elements(req.payload->'members') loop
       update public.family_members set

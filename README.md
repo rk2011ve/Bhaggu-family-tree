@@ -6,7 +6,7 @@ Kinfolk is a minimal, mobile-first private family tree for roughly 100–200 rel
 
 - Email magic-link or invitation-code sign-in
 - Touch-friendly family tree with pan, pinch zoom, and generation branches
-- Member profiles with photo, birth date, spouse, parents, children, phone, location, and notes
+- Member profiles with name, optional/familiar name, photo, birth date, spouse, parents, children, phone, location, and notes
 - Search by member name or family branch
 - Add and edit suggestions held for admin approval
 - Admin approval and rejection queue
@@ -70,6 +70,8 @@ npm.cmd run preview
 6. Restart `npm.cmd run dev`.
 7. Sign in with `ADMIN2026` to create the first admin session. Replace the demonstration invitation codes in the `invitations` table before inviting family members. Store new codes as an uppercase SHA-256 hash; never store plain invitation codes.
 8. Email login works for users who already have a row in `profiles`. Invite new users by code first, or create their profile as part of your own invitation workflow. Add your local and eventual production URLs under **Authentication → URL Configuration**.
+
+If you installed an earlier version of the schema, run [`supabase/migrations/002_alternate_name.sql`](supabase/migrations/002_alternate_name.sql) once to add optional/familiar names.
 
 ### Optional: load the on-screen Bhaggu family into Supabase
 

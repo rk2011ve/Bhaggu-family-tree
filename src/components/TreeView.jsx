@@ -8,11 +8,12 @@ function TreeNode({ nodeDatum, toggleNode, onSelect }) {
   const width = 164
   return (
     <g onClick={(event) => { event.stopPropagation(); if (nodeDatum.memberId) onSelect(nodeDatum.memberId); else toggleNode() }} className="tree-node" role="button">
-      <rect x={-width / 2} y={-33} width={width} height={66} rx={18} />
+      <rect x={-width / 2} y={-38} width={width} height={76} rx={18} />
       <circle cx={-55} cy={0} r={20} />
       <text className="tree-initials" x={-55} y={5} textAnchor="middle">{initials}</text>
       <text className="tree-name" x={-26} y={-4}>{nodeDatum.name.length > 17 ? `${nodeDatum.name.slice(0, 16)}…` : nodeDatum.name}</text>
-      {nodeDatum.spouse && <text className="tree-spouse" x={-26} y={15}>+ {nodeDatum.spouse}</text>}
+      {(nodeDatum.alternateName || nodeDatum.spouse) && <text className="tree-spouse" x={-26} y={15}>{nodeDatum.alternateName ? `(${nodeDatum.alternateName})` : `+ ${nodeDatum.spouse}`}</text>}
+      {nodeDatum.children?.length > 0 && <g className="branch-toggle" onClick={(event) => { event.stopPropagation(); toggleNode() }}><circle cx={0} cy={43} r={12} /><text x={0} y={47} textAnchor="middle">{nodeDatum.__rd3t?.collapsed ? '+' : '−'}</text></g>}
     </g>
   )
 }
@@ -34,18 +35,19 @@ export default function TreeView({ members, onSelect }) {
     <section className="tree-section" aria-label="Family tree">
       <div className="section-heading">
         <div><p className="eyebrow">Bhaggu family</p><h2>{members.length} people, {generations} generations</h2></div>
-        <p>Pinch to zoom · drag to explore</p>
+        <p>Tap + to open a branch · drag to explore</p>
       </div>
       <div className="tree-canvas" ref={(node) => { containerRef.current = node; if (node && translate.x === 0) setTimeout(centerTree, 0) }}>
         <Tree
           data={data}
+          initialDepth={1}
           orientation="vertical"
           pathFunc="step"
           zoom={zoom}
           translate={translate}
           onUpdate={({ zoom: nextZoom, translate: nextTranslate }) => { setZoom(nextZoom); setTranslate(nextTranslate) }}
           separation={{ siblings: 1.35, nonSiblings: 1.6 }}
-          nodeSize={{ x: 195, y: 120 }}
+          nodeSize={{ x: 190, y: 132 }}
           renderCustomNodeElement={(props) => <TreeNode {...props} onSelect={onSelect} />}
           enableLegacyTransitions
           transitionDuration={280}
