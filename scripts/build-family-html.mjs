@@ -2,10 +2,12 @@ import { writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 import { SAMPLE_FAMILY } from '../src/data/sampleFamily.js'
+import { getGenerationCount } from '../src/lib/family.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const output = resolve(here, '..', 'Bhaggu-Family-Tree.html')
 const data = JSON.stringify(SAMPLE_FAMILY).replaceAll('<', '\\u003c')
+const generations = getGenerationCount(SAMPLE_FAMILY)
 
 const html = `<!doctype html>
 <html lang="en">
@@ -19,7 +21,7 @@ const html = `<!doctype html>
   </style>
 </head>
 <body>
-  <header class="top"><div class="app"><div class="brand"><span class="mark">B</span> Bhaggu Family</div><p class="eyebrow">Our digital family tree</p><h1>90 people,<br>6 generations</h1><p class="summary">A private, view-only family record. Tap a branch to explore and tap any name for details.</p></div></header>
+  <header class="top"><div class="app"><div class="brand"><span class="mark">B</span> Bhaggu Family</div><p class="eyebrow">Our digital family tree</p><h1>${SAMPLE_FAMILY.length} people,<br>${generations} generations</h1><p class="summary">A private, view-only family record. Tap a branch to explore and tap any name for details.</p></div></header>
   <main class="app">
     <div class="tools"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search name, optional name, or branch" aria-label="Search family"></label><div class="filters" id="filters"></div></div>
     <div class="section-head"><div><p class="eyebrow">Bhaggu family</p><h2 id="view-title">Family branches</h2></div><p id="view-note">Tap + to expand</p></div>

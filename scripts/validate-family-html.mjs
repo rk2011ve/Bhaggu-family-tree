@@ -23,7 +23,7 @@ checks.browserErrors = browserErrors
 
 console.log(checks)
 
-if (!checks.doctype || checks.embeddedMemberReferences < 90 || checks.hasExternalAssets || checks.hasLoginScreen || checks.initialTreeCards !== 4 || !checks.aliasSearchResult.includes('Guddu') || checks.browserErrors.length) {
+if (!checks.doctype || checks.embeddedMemberReferences < 92 || !html.includes('92 people') || !html.includes('7 generations') || checks.hasExternalAssets || checks.hasLoginScreen || checks.initialTreeCards !== 4 || !checks.aliasSearchResult.includes('Guddu') || checks.browserErrors.length) {
   throw new Error('Standalone family HTML validation failed')
 }
 

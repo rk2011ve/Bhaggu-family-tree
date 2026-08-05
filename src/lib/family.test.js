@@ -6,8 +6,8 @@ describe('family helpers', () => {
   it('keeps the transcribed chart internally consistent', () => {
     const ids = new Set(SAMPLE_FAMILY.map((person) => person.id))
     const referencedParents = SAMPLE_FAMILY.flatMap((person) => [person.fatherId, person.motherId]).filter(Boolean)
-    expect(SAMPLE_FAMILY).toHaveLength(90)
-    expect(ids.size).toBe(90)
+    expect(SAMPLE_FAMILY).toHaveLength(92)
+    expect(ids.size).toBe(92)
     expect(SAMPLE_FAMILY.filter((person) => !person.fatherId && !person.motherId).map((person) => person.name)).toEqual(['Bhaggu'])
     expect(referencedParents.every((parentId) => ids.has(parentId))).toBe(true)
   })
@@ -24,6 +24,6 @@ describe('family helpers', () => {
     const tree = buildTree(SAMPLE_FAMILY)
     expect(tree.name).toBe('Bhaggu')
     expect(tree.children.some((child) => child.name === 'Ramphal')).toBe(true)
-    expect(getGenerationCount(SAMPLE_FAMILY)).toBe(6)
+    expect(getGenerationCount(SAMPLE_FAMILY)).toBe(7)
   })
 })

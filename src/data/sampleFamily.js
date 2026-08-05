@@ -116,7 +116,9 @@ export const SAMPLE_FAMILY = [
   member('b087', 'Omprakash', 'RamDeen', 'b081'),
   member('b088', 'Rajkumar', 'RamDeen', 'b081'),
   member('b089', 'Kamal Kant', 'RamDeen', 'b087'),
-  member('b090', 'Tarun Verma', 'RamDeen', 'b088')
+  member('b090', 'Tarun Verma', 'RamDeen', 'b088'),
+  member('b091', 'Rudra Verma', 'RamDeen', 'b074'),
+  member('b092', 'Vivaan Verma', 'RamDeen', 'b074')
 ]
 
 export const DEMO_INVITE_CODE = 'FAMILY2026'

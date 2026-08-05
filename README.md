@@ -12,7 +12,7 @@ Kinfolk is a minimal, mobile-first private family tree for roughly 100–200 rel
 - Admin approval and rejection queue
 - Complete JSON backup export and approval-gated JSON import
 - Offline-capable installable PWA
-- Built-in 90-person Bhaggu family tree transcribed from the available historical chart
+- Built-in 92-person, seven-generation Bhaggu family tree, combining the historical chart with confirmed family updates
 - Responsive layout for phones, tablets, and desktops
 
 ## Requirements
