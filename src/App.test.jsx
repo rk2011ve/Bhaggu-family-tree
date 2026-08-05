@@ -9,22 +9,15 @@ import App from './App'
 
 afterEach(cleanup)
 
-async function login(code = 'FAMILY2026') {
-  await userEvent.type(screen.getByLabelText('Family invitation code'), code)
-  await userEvent.click(screen.getByLabelText('Continue'))
-}
-
 describe('main journeys', () => {
-  it('logs in with an invitation code and shows the tree', async () => {
+  it('opens the local family tree without a login', () => {
     render(<App />)
-    await login()
     expect(screen.getByRole('heading', { name: /90 people, 6 generations/i })).toBeInTheDocument()
     expect(screen.getByTestId('tree')).toHaveTextContent('Bhaggu')
   })
 
   it('searches by branch and opens a person profile', async () => {
     render(<App />)
-    await login()
     await userEvent.click(screen.getAllByRole('button', { name: /search/i })[0])
     await userEvent.type(screen.getByLabelText('Search family'), 'Guddu')
     await userEvent.click(screen.getByRole('button', { name: /Rajesh/i }))
@@ -34,7 +27,6 @@ describe('main journeys', () => {
 
   it('submits a change and lets an admin approve it', async () => {
     render(<App />)
-    await login('ADMIN2026')
     expect(screen.getAllByRole('button', { name: /review/i }).length).toBeGreaterThan(0)
     await userEvent.click(screen.getAllByRole('button', { name: /^add$/i })[0])
     await userEvent.type(screen.getByLabelText(/Full name/), 'Hana Rahman')
@@ -47,9 +39,9 @@ describe('main journeys', () => {
     expect(screen.getByText(/everything is up to date/i)).toBeInTheDocument()
   })
 
-  it('rejects an invalid invitation code', async () => {
+  it('shows the data tools without authentication in local mode', async () => {
     render(<App />)
-    await login('WRONG')
-    expect(await screen.findByText(/not recognized/i)).toBeInTheDocument()
+    await userEvent.click(screen.getAllByRole('button', { name: /data/i })[0])
+    expect(screen.getByRole('heading', { name: /family data/i })).toBeInTheDocument()
   })
 })

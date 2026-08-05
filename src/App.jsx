@@ -14,7 +14,7 @@ import * as api from './services/familyService'
 const demoRequests = []
 
 export default function App() {
-  const [user, setUser] = useState(null)
+  const [user, setUser] = useState(() => isSupabaseConfigured ? null : { id: 'local-family', name: 'Family viewer', role: 'admin' })
   const [members, setMembers] = useState(SAMPLE_FAMILY)
   const [requests, setRequests] = useState(demoRequests)
   const [view, setView] = useState('tree')

@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:share": "node scripts/build-family-html.mjs",
+    "validate:share": "node scripts/validate-family-html.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",

@@ -32,13 +32,15 @@ npm.cmd run dev
 
 Open the local URL printed by Vite, normally `http://localhost:5173`.
 
-The app starts in local family mode when no `.env` file is present:
+The app opens directly in local family mode when no `.env` file is present. No login is required for this offline/local view.
+
+When Supabase is connected, these invitation codes are available:
 
 - Member invitation: `FAMILY2026`
 - Admin invitation: `ADMIN2026`
 - Any valid email address signs in locally as a regular member
 
-Local-mode updates live only in the current browser session. Connect Supabase for private shared persistence and continuous family updates.
+Local-mode updates live only in the current browser session. Connect Supabase for private shared persistence, authentication, and continuous family updates.
 
 ## Test and production build
 
@@ -111,3 +113,13 @@ vite.config.js           Vite, tests, and PWA manifest
 ## PWA installation
 
 In a supported browser, open the app and choose **Install app** or **Add to Home Screen**. Installation is offered on `localhost` and on HTTPS origins. No deployment is included in this project.
+
+## Share one offline HTML file
+
+Generate the view-only family file with:
+
+```powershell
+npm.cmd run build:share
+```
+
+Send `Bhaggu-Family-Tree.html` through WhatsApp as a document. The recipient downloads it and chooses **Open in browser**. It contains the family data, design, search, branch expansion, and profile viewer in one file; it needs no login, internet connection, installation, or Supabase account.
