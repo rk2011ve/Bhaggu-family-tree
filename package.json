@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-sites-worker.mjs",
     "build:share": "node scripts/build-family-html.mjs",
     "validate:share": "node scripts/validate-family-html.mjs",
     "preview": "vite preview",
