@@ -46,7 +46,7 @@ export default function AuthScreen({ configured, onEmail, onInvite }) {
         {message && <p className="form-message" role="status">{message}</p>}
         {!configured && (
           <div className="demo-note">
-            <span>Sample mode</span>
+            <span>Local family mode</span>
             <p>Use <button type="button" className="text-button" onClick={() => setValue(DEMO_INVITE_CODE)}>{DEMO_INVITE_CODE}</button> or <button type="button" className="text-button" onClick={() => setValue(DEMO_ADMIN_CODE)}>{DEMO_ADMIN_CODE}</button> for admin access. Any email also works locally.</p>
           </div>
         )}

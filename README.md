@@ -12,7 +12,7 @@ Kinfolk is a minimal, mobile-first private family tree for roughly 100–200 rel
 - Admin approval and rejection queue
 - Complete JSON backup export and approval-gated JSON import
 - Offline-capable installable PWA
-- Built-in 11-person sample family
+- Built-in 90-person Bhaggu family tree transcribed from the available historical chart
 - Responsive layout for phones, tablets, and desktops
 
 ## Requirements
@@ -32,13 +32,13 @@ npm.cmd run dev
 
 Open the local URL printed by Vite, normally `http://localhost:5173`.
 
-The app starts in sample mode when no `.env` file is present:
+The app starts in local family mode when no `.env` file is present:
 
 - Member invitation: `FAMILY2026`
 - Admin invitation: `ADMIN2026`
 - Any valid email address signs in locally as a regular member
 
-Sample-mode updates live only in the current browser session. Connect Supabase for private shared persistence.
+Local-mode updates live only in the current browser session. Connect Supabase for private shared persistence and continuous family updates.
 
 ## Test and production build
 
@@ -71,9 +71,9 @@ npm.cmd run preview
 7. Sign in with `ADMIN2026` to create the first admin session. Replace the demonstration invitation codes in the `invitations` table before inviting family members. Store new codes as an uppercase SHA-256 hash; never store plain invitation codes.
 8. Email login works for users who already have a row in `profiles`. Invite new users by code first, or create their profile as part of your own invitation workflow. Add your local and eventual production URLs under **Authentication → URL Configuration**.
 
-### Optional: load the on-screen sample family into Supabase
+### Optional: load the on-screen Bhaggu family into Supabase
 
-The app deliberately keeps sample data local. To make it shared, sign in as an admin, open **Data**, export the JSON, convert the sample IDs (`p1`, `p2`, and so on) to UUIDs while preserving relationship references, then import it. The import enters the review queue before becoming visible. Supabase records require UUID identifiers.
+The app deliberately keeps the initial chart data local. Before adding Supabase credentials, sign in locally as an admin, open **Data**, and export the JSON. After connecting Supabase, sign in with the admin invitation and import that file. The chart already uses Supabase-compatible UUIDs, and the import enters the review queue before becoming visible.
 
 ## Data and approval model
 

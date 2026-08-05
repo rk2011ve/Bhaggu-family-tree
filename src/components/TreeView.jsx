@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import Tree from 'react-d3-tree'
 import { LocateFixed, Minus, Plus } from 'lucide-react'
-import { buildTree } from '../lib/family'
+import { buildTree, getGenerationCount } from '../lib/family'
 
 function TreeNode({ nodeDatum, toggleNode, onSelect }) {
   const initials = nodeDatum.name.split(' ').map((part) => part[0]).slice(0, 2).join('')
@@ -22,6 +22,7 @@ export default function TreeView({ members, onSelect }) {
   const [zoom, setZoom] = useState(0.72)
   const [translate, setTranslate] = useState({ x: 0, y: 80 })
   const data = useMemo(() => buildTree(members), [members])
+  const generations = useMemo(() => getGenerationCount(members), [members])
 
   function centerTree() {
     const width = containerRef.current?.clientWidth || 360
@@ -32,7 +33,7 @@ export default function TreeView({ members, onSelect }) {
   return (
     <section className="tree-section" aria-label="Family tree">
       <div className="section-heading">
-        <div><p className="eyebrow">Our family</p><h2>{members.length} people, 4 generations</h2></div>
+        <div><p className="eyebrow">Bhaggu family</p><h2>{members.length} people, {generations} generations</h2></div>
         <p>Pinch to zoom · drag to explore</p>
       </div>
       <div className="tree-canvas" ref={(node) => { containerRef.current = node; if (node && translate.x === 0) setTimeout(centerTree, 0) }}>

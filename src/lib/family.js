@@ -22,7 +22,20 @@ export function buildTree(members) {
     return { name: person.name, memberId: person.id, branch: person.branch, spouse: members.find((item) => item.id === person.spouseId)?.name || '', children }
   }
   const nodes = primaryRoots.map((person) => makeNode(person)).filter(Boolean)
-  return nodes.length === 1 ? nodes[0] : { name: 'Rahman Family', memberId: null, branch: '', spouse: '', children: nodes }
+  return nodes.length === 1 ? nodes[0] : { name: 'Bhaggu Family', memberId: null, branch: '', spouse: '', children: nodes }
+}
+
+export function getGenerationCount(members) {
+  const depths = new Map()
+  function depth(person, trail = new Set()) {
+    if (!person || trail.has(person.id)) return 0
+    if (depths.has(person.id)) return depths.get(person.id)
+    const parent = members.find((item) => item.id === person.fatherId || item.id === person.motherId)
+    const value = parent ? depth(parent, new Set(trail).add(person.id)) + 1 : 1
+    depths.set(person.id, value)
+    return value
+  }
+  return members.reduce((maximum, person) => Math.max(maximum, depth(person)), 0)
 }
 
 export function mapDbMember(row) {

@@ -18,18 +18,18 @@ describe('main journeys', () => {
   it('logs in with an invitation code and shows the tree', async () => {
     render(<App />)
     await login()
-    expect(screen.getByRole('heading', { name: /11 people/i })).toBeInTheDocument()
-    expect(screen.getByTestId('tree')).toHaveTextContent('Youssef Rahman')
+    expect(screen.getByRole('heading', { name: /90 people, 6 generations/i })).toBeInTheDocument()
+    expect(screen.getByTestId('tree')).toHaveTextContent('Bhaggu')
   })
 
   it('searches by branch and opens a person profile', async () => {
     render(<App />)
     await login()
     await userEvent.click(screen.getAllByRole('button', { name: /search/i })[0])
-    await userEvent.type(screen.getByLabelText('Search family'), 'Mariam')
-    await userEvent.click(screen.getByRole('button', { name: /Mariam Rahman/i }))
-    expect(screen.getByRole('dialog', { name: /Mariam Rahman profile/i })).toBeInTheDocument()
-    expect(screen.getByText('Runs the annual family reunion.')).toBeInTheDocument()
+    await userEvent.type(screen.getByLabelText('Search family'), 'Rajesh')
+    await userEvent.click(screen.getByRole('button', { name: /Rajesh/i }))
+    expect(screen.getByRole('dialog', { name: /Rajesh profile/i })).toBeInTheDocument()
+    expect(screen.getByText('Also known as Guddu.')).toBeInTheDocument()
   })
 
   it('submits a change and lets an admin approve it', async () => {
