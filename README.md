@@ -7,12 +7,14 @@ Kinfolk is a minimal, mobile-first private family tree for roughly 100–200 rel
 - Email magic-link or invitation-code sign-in
 - Touch-friendly family tree with pan, pinch zoom, and generation branches
 - Member profiles with name, optional/familiar name, photo, birth date, spouse, parents, children, phone, location, and notes
-- Search by member name or family branch
+- Search by member name, optional name, family branch, mobile number, or email address
+- Local **+ Add** form for new children and profile corrections; confirmation and duplicate protection prevent accidental repeat submissions
+- Local Admin Review page with Pending count, request modification, approval/rejection, and controls to modify or safely delete approved records on that device
 - Add and edit suggestions held for admin approval
 - Admin approval and rejection queue
 - Complete JSON backup export and approval-gated JSON import
 - Offline-capable installable PWA
-- Built-in 92-person, seven-generation Bhaggu family tree, combining the historical chart with confirmed family updates
+- Built-in 95-person, seven-generation Bhaggu family tree, combining the historical chart with confirmed family updates
 - Responsive layout for phones, tablets, and desktops
 
 ## Requirements
@@ -32,7 +34,7 @@ npm.cmd run dev
 
 Open the local URL printed by Vite, normally `http://localhost:5173`.
 
-The app opens directly in local family mode when no `.env` file is present. No login is required for this offline/local view.
+The React app opens in local family mode when no `.env` file is present. The standalone HTML keeps tree viewing public and includes a local-only access preview: `111111` demonstrates member access and `999999` demonstrates admin access. These preview controls are automatically hidden on the published GitHub Pages site. They are not production security and must be replaced by Supabase email OTP before publishing the update workflow.
 
 When Supabase is connected, these invitation codes are available:
 

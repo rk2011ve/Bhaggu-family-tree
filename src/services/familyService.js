@@ -7,8 +7,26 @@ function requireClient() {
 }
 
 export async function requestEmailLogin(email) {
-  const { error } = await requireClient().auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin } })
+  const { error } = await requireClient().auth.signInWithOtp({ email })
   if (error) throw error
+}
+
+export async function verifyEmailOtp(email, token) {
+  const client = requireClient()
+  const { error: verifyError } = await client.auth.verifyOtp({ email, token, type: 'email' })
+  if (verifyError) throw verifyError
+  const { data, error: accessError } = await client.rpc('claim_family_access')
+  if (accessError) {
+    await client.auth.signOut()
+    throw accessError
+  }
+  return data
+}
+
+export async function loadPublicFamily(slug = 'bhaggu-family-tree') {
+  const { data, error } = await requireClient().rpc('get_public_family_tree', { family_slug: slug })
+  if (error) throw error
+  return data.map(mapDbMember)
 }
 
 export async function loginWithInvite(code) {
@@ -58,7 +76,17 @@ export async function loadPendingChanges() {
 export async function reviewChange(requestId, approve) {
   const { error } = approve
     ? await requireClient().rpc('approve_change_request', { request_id: requestId })
-    : await requireClient().from('change_requests').update({ status: 'rejected', reviewed_at: new Date().toISOString() }).eq('id', requestId)
+    : await requireClient().rpc('reject_change_request', { request_id: requestId })
+  if (error) throw error
+}
+
+export async function adminUpdateMember(memberId, changes) {
+  const { error } = await requireClient().rpc('admin_update_member', { member_id: memberId, member_changes: changes })
+  if (error) throw error
+}
+
+export async function adminDeleteMember(memberId) {
+  const { error } = await requireClient().rpc('admin_delete_member', { member_id: memberId })
   if (error) throw error
 }
 

@@ -28,7 +28,7 @@ export default function MemberForm({ member, members, onCancel, onSubmit }) {
           <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => { const file = event.target.files?.[0]; if (file) { setPhotoFile(file); setForm((current) => ({ ...current, photoUrl: URL.createObjectURL(file) })) } }} />
         </label>
         <div className="field-row"><label>Full name *<input required value={form.name} onChange={set('name')} placeholder="e.g. Rajesh" /></label><label>Optional / familiar name<input value={form.alternateName} onChange={set('alternateName')} placeholder="e.g. Guddu" /></label></div>
-        <div className="field-row"><label>Date of birth<input type="date" value={form.birthDate} onChange={set('birthDate')} /></label><label>Family branch *<input required value={form.branch} onChange={set('branch')} placeholder="e.g. RamDeen" /></label></div>
+        <div className="field-row"><label>Date of birth<input type="date" value={form.birthDate} onChange={set('birthDate')} /></label><label>Family branch *<input required value={form.branch} onChange={set('branch')} placeholder="e.g. Ramdeen" /></label></div>
         <label>Location<input value={form.location} onChange={set('location')} placeholder="City, country" /></label>
         <label>Phone<input type="tel" value={form.phone} onChange={set('phone')} placeholder="+974 5550 0000" /></label>
         <div className="field-row">

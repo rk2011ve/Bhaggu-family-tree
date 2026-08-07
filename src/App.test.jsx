@@ -12,7 +12,7 @@ afterEach(cleanup)
 describe('main journeys', () => {
   it('opens the local family tree without a login', () => {
     render(<App />)
-    expect(screen.getByRole('heading', { name: /92 people, 7 generations/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /95 people, 7 generations/i })).toBeInTheDocument()
     expect(screen.getByTestId('tree')).toHaveTextContent('Bhaggu')
   })
 

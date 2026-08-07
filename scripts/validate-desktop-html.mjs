@@ -25,7 +25,7 @@ const checks = {
 }
 
 const branch = document.getElementById('branch')
-branch.value = 'RamDeen'
+branch.value = 'Ramdeen'
 branch.dispatchEvent(new Event('change', { bubbles: true }))
 checks.ramDeenNodes = document.querySelectorAll('.node').length
 
@@ -44,8 +44,8 @@ console.log(checks)
 
 if (
   !checks.doctype ||
-  checks.embeddedPeople < 92 ||
-  !html.includes('92 people, 7 generations') ||
+  checks.embeddedPeople < 95 ||
+  !html.includes('95 people, 7 generations') ||
   checks.externalAssets ||
   checks.initialNodes !== 4 ||
   checks.initialToggles !== 4 ||

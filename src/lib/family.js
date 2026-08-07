@@ -40,7 +40,7 @@ export function getGenerationCount(members) {
 
 export function mapDbMember(row) {
   return {
-    id: row.id, name: row.name, birthDate: row.birth_date || '', branch: row.branch || '', phone: row.phone || '',
+    id: row.id, name: row.name, birthDate: row.birth_date || '', branch: row.branch || '', phone: row.phone || '', email: row.email || '',
     location: row.location || '', notes: row.notes || '', alternateName: row.alternate_name || '', photoUrl: row.photo_url || '', photoPath: row.photo_url || '', spouseId: row.spouse_id,
     fatherId: row.father_id, motherId: row.mother_id
   }
@@ -49,7 +49,7 @@ export function mapDbMember(row) {
 export function toDbPayload(member) {
   return {
     id: member.id, name: member.name, alternate_name: member.alternateName || null, birth_date: member.birthDate || null, branch: member.branch || null,
-    phone: member.phone || null, location: member.location || null, notes: member.notes || null,
+    phone: member.phone || null, email: member.email || null, location: member.location || null, notes: member.notes || null,
     photo_url: member.photoPath || (member.photoUrl?.startsWith('blob:') ? null : member.photoUrl) || null, spouse_id: member.spouseId || null, father_id: member.fatherId || null,
     mother_id: member.motherId || null
   }
