@@ -39,6 +39,8 @@ checks.graphEntryHomeVisible = !dom.window.document.getElementById('open-graph')
 dom.window.document.getElementById('open-graph').click()
 const allGraphNodes = dom.window.document.querySelectorAll('#graph-stage .graph-node').length
 checks.graphViewWorking = dom.window.document.getElementById('graph-overlay').classList.contains('show') && allGraphNodes === 4
+checks.graphBackgroundLocked = dom.window.document.body.classList.contains('page-locked')
+checks.graphCardPanEnabled = !html.includes("if(e.target.closest('[data-person]'))return")
 checks.graphRootPinned = Boolean(dom.window.document.getElementById('graph-root-node')) && dom.window.document.querySelectorAll('.graph-root-link').length === 3
 dom.window.document.querySelector('[data-graph-toggle="00000000-0000-4000-8000-000000000004"]')?.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }))
 const expandedGraphNodes = dom.window.document.querySelectorAll('#graph-stage .graph-node').length
@@ -52,6 +54,11 @@ checks.graphResetWorking = dom.window.document.querySelectorAll('#graph-stage .g
 dom.window.document.getElementById('fit-graph').click()
 dom.window.document.getElementById('close-graph').click()
 checks.graphReturnWorking = !dom.window.document.getElementById('graph-overlay').classList.contains('show') && dom.window.document.getElementById('view-title')?.textContent === 'Bhaggu branch'
+checks.graphBackgroundUnlocked = !dom.window.document.body.classList.contains('page-locked')
+dom.window.document.querySelector('[aria-label="View Bhaggu details"]')?.click()
+checks.profileOwnsScroll = dom.window.document.getElementById('overlay').classList.contains('show') && dom.window.document.body.classList.contains('page-locked')
+dom.window.document.getElementById('close').click()
+checks.profileBackgroundUnlocked = !dom.window.document.body.classList.contains('page-locked')
 checks.publicAccessWorking = !dom.window.document.getElementById('open-login').hidden && dom.window.document.getElementById('open-suggest').hidden && dom.window.document.getElementById('open-review').hidden
 dom.window.document.getElementById('open-login').click()
 dom.window.document.getElementById('login-email').value = 'member@example.com'
@@ -148,7 +155,7 @@ checks.browserErrors = browserErrors
 
 console.log(checks)
 
-if (!checks.doctype || checks.embeddedMemberReferences < 95 || !checks.compactHeader || !checks.stickyHeader || !checks.profileBelowHeader || !/^Generation 1 · 1 person family-wide$/.test(checks.initialGenerationSummary) || checks.hasExternalAssets || checks.hasLoginScreen || checks.initialTreeCards !== 4 || !checks.aliasSearchResult.includes('Guddu') || !checks.graphHiddenDuringSearch || !checks.homeConfirmationVisible || !checks.homeStayKeepsSearch || !checks.homeReset || !checks.graphEntryHomeVisible || !checks.graphViewWorking || !checks.graphRootPinned || !checks.graphToggleWorking || !checks.graphBranchWorking || !checks.graphReturnWorking || !checks.publicAccessWorking || !checks.memberAccessWorking || !checks.memberReviewBlocked || !checks.adminAccessWorking || !checks.accountHomeWorking || !checks.submissionConfirmationVisible || !checks.notSavedBeforeConfirmation || !checks.pendingSuggestionSaved || !checks.pendingSuggestionHidden || !checks.pendingStatusVisible || !checks.duplicateBlocked || !checks.updateModeWorking || !checks.reviewPageVisible || !checks.pendingModifyWorking || !checks.approvalWorking || !checks.adminModifyWorking || !checks.deleteConfirmationVisible || !checks.doubleDeleteConfirmationWorking || !checks.adminDeleteWorking || !checks.protectedDeleteWorking || !checks.generationShownInAdmin || !checks.generationSevenDeleteWorking || !checks.rejectionWorking || checks.browserErrors.length) {
+if (!checks.doctype || checks.embeddedMemberReferences < 95 || !checks.compactHeader || !checks.stickyHeader || !checks.profileBelowHeader || !/^Generation 1 · 1 person family-wide$/.test(checks.initialGenerationSummary) || checks.hasExternalAssets || checks.hasLoginScreen || checks.initialTreeCards !== 4 || !checks.aliasSearchResult.includes('Guddu') || !checks.graphHiddenDuringSearch || !checks.homeConfirmationVisible || !checks.homeStayKeepsSearch || !checks.homeReset || !checks.graphEntryHomeVisible || !checks.graphViewWorking || !checks.graphBackgroundLocked || !checks.graphCardPanEnabled || !checks.graphRootPinned || !checks.graphToggleWorking || !checks.graphBranchWorking || !checks.graphReturnWorking || !checks.graphBackgroundUnlocked || !checks.profileOwnsScroll || !checks.profileBackgroundUnlocked || !checks.publicAccessWorking || !checks.memberAccessWorking || !checks.memberReviewBlocked || !checks.adminAccessWorking || !checks.accountHomeWorking || !checks.submissionConfirmationVisible || !checks.notSavedBeforeConfirmation || !checks.pendingSuggestionSaved || !checks.pendingSuggestionHidden || !checks.pendingStatusVisible || !checks.duplicateBlocked || !checks.updateModeWorking || !checks.reviewPageVisible || !checks.pendingModifyWorking || !checks.approvalWorking || !checks.adminModifyWorking || !checks.deleteConfirmationVisible || !checks.doubleDeleteConfirmationWorking || !checks.adminDeleteWorking || !checks.protectedDeleteWorking || !checks.generationShownInAdmin || !checks.generationSevenDeleteWorking || !checks.rejectionWorking || checks.browserErrors.length) {
   throw new Error('Standalone family HTML validation failed')
 }
 
